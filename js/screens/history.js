@@ -4,7 +4,7 @@ import { h, fmt, typeOf, focusLabel, workoutTitle, confirmSheet, busySheet } fro
 import * as store from "../store.js";
 import { go } from "../nav.js";
 
-const CAL_START = new Date(2026, 11, 19); // Dec 19, 2026: the calendar never starts later than this
+const CAL_START = new Date(2026, 11, 1); // Dec 1, 2026: the calendar never starts later than this
 
 export function render() {
   const all = store.allWorkouts();
