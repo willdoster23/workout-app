@@ -39,11 +39,11 @@ export const focusLabel = w => FOCUSES.find(f => f.id === w.focus)?.label || "";
 /** "Push · Heavy" */
 export const workoutTitle = w => [typeOf(w).label, focusLabel(w)].filter(Boolean).join(" · ");
 
-/** "Lift · Eccentric", "Plyometric" */
-export function catLabel(ex) {
+/** "Lift · Eccentric", "Plyometric". Pass a style to show how it was done. */
+export function catLabel(ex, style) {
   const cat = CATEGORIES.find(c => c.id === ex?.category);
   if (!cat) return "";
-  const sub = cat.subs?.find(s => s.id === ex.sub);
+  const sub = cat.subs?.find(s => s.id === style);
   return sub ? `${cat.label} · ${sub.label}` : cat.label;
 }
 

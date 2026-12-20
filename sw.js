@@ -1,7 +1,7 @@
 // Offline support. Network first (so a push shows up on the next launch), falling
 // back to the cache when offline or when the network takes over 3 s (gym signal).
 // When you add or remove a file, update FILES and bump CACHE.
-const CACHE = "tl-v3";
+const CACHE = "tl-v4";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/nav.js", "js/config.js", "js/store.js", "js/sync.js", "js/ui.js",

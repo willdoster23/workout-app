@@ -1,7 +1,7 @@
 // One saved workout: when, where, how long, every exercise and set. Can delete.
 // params: { id, from: "home" | "history" }
 import { h, fmt, workoutTitle, formatSet, catLabel, confirmSheet } from "../ui.js";
-import { fieldsFor } from "../config.js";
+import { fieldsFor, entryStyle } from "../config.js";
 import * as store from "../store.js";
 import { go } from "../nav.js";
 
@@ -24,9 +24,10 @@ export function render({ id, from = "history" } = {}) {
     h("div", { class: "sect" }, `${w.entries.length} exercise${w.entries.length === 1 ? "" : "s"}`),
     w.entries.map(e => {
       const ex = store.getExercise(e.exerciseId) || { name: "Unknown exercise" };
-      const fields = fieldsFor(ex);
+      const style = entryStyle(e, ex);
+      const fields = fieldsFor(ex, style);
       return h("div", { class: "dex" },
-        h("div", { class: "dname" }, ex.name, h("span", { class: "sub" }, catLabel(ex))),
+        h("div", { class: "dname" }, ex.name, h("span", { class: "sub" }, catLabel(ex, style))),
         h("div", { class: "ls" }, e.sets.map(s => h("span", {}, formatSet(s, fields)))));
     }),
     h("button", { class: "btn danger", onClick: del }, "Delete workout"));

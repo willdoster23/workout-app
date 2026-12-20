@@ -52,12 +52,12 @@ Find the row, then grep for the named function or class and read only that part 
 ```js
 { schema: 1, exported_at /* export/sync only */,
   exercises: [{ id, name, category: "lift|plyo|mobility|footwork|conditioning",
-                sub: "heavy|explosive|eccentric|pause" | null, created, archived? }],
+                sub /* legacy default style, no longer set */, created, archived? }],
   workouts:  [{ id, type: "push|pull|legs|sprint|conditioning", focus: "heavy|explosive|eccentric" | null,
                 location, start, end /* ISO strings */,
-                entries: [{ exerciseId, sets: [{ weight?, reps?, ecc?, pause?, rest? }] }] }] }
+                entries: [{ exerciseId, style?: "heavy|explosive|eccentric|pause" /* lifts */, sets: [{ weight?, reps?, ecc?, pause?, rest? }] }] }] }
 ```
-- Set fields depend on the exercise: `fieldsFor(exercise)` in config.js. Units: lb, reps, seconds.
+- Set fields depend on the exercise and, for lifts, the entry's style: `fieldsFor(exercise, entryStyle(entry, exercise))` in config.js. The style buttons and "last 3 times" strip are in `card` in workout.js. Units: lb, reps, seconds.
 - The in-progress workout has the same shape and is stored under `tl.active` until it is saved.
 - Sync settings, including the token, are stored under `tl.sync`. They're never synced and never put in code.
 - **Stay backward compatible:** add fields, don't rename or remove them. If a breaking change is unavoidable, bump `schema` and migrate when store.js loads.

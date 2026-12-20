@@ -89,6 +89,11 @@ input { font: inherit; color: inherit; }
 .last { margin-top: 12px; padding: 10px; background: var(--bg); border-radius: var(--r); font-size: 13px; }
 .last .l { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
 .ls { font-family: var(--mono); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.styles { margin-top: 12px; }
+.styles .choice { padding: 11px 2px; font-size: 14px; }
+.hist { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hist::-webkit-scrollbar { display: none; }
+.hist > div { flex: 0 0 100%; scroll-snap-align: start; }
 .best { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 .sets { margin-top: 4px; }
 .set { display: grid; gap: 6px; align-items: center; margin-top: 8px; }

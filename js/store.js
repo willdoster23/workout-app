@@ -81,6 +81,17 @@ export function lastEntry(exerciseId, beforeIso) {
   }
   return null;
 }
+/** Up to `n` most recent saved entries for an exercise, started before `beforeIso`. */
+export function recentEntries(exerciseId, beforeIso, n = 3) {
+  const out = [];
+  for (const w of allWorkouts()) {
+    if (out.length >= n) break;
+    if (beforeIso && w.start >= beforeIso) continue;
+    const entry = w.entries.find(e => e.exerciseId === exerciseId);
+    if (entry) out.push({ workout: w, entry });
+  }
+  return out;
+}
 /** Heaviest set ever (ties go to more reps). */
 export function bestSet(exerciseId) {
   let best = null;

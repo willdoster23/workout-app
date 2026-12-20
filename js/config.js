@@ -29,7 +29,8 @@ export const FIELDS = {
 };
 
 // Exercise categories. A category either lists its fields directly or has
-// subcategories that each list fields.
+// styles (subs) that each list fields. A lift's style is picked per workout
+// entry (entry.style); exercise.sub is only an old default kept for old data.
 export const CATEGORIES = [
   { id: "lift", label: "Lift", subs: [
     { id: "heavy",     label: "Heavy",     fields: ["weight", "reps"] },
@@ -43,12 +44,15 @@ export const CATEGORIES = [
   { id: "conditioning", label: "Conditioning", fields: ["reps", "rest"] },
 ];
 
-export function fieldsFor(exercise) {
+export function fieldsFor(exercise, style = exercise?.sub) {
   const cat = CATEGORIES.find(c => c.id === exercise?.category);
   if (!cat) return ["reps"];
-  if (cat.subs) return (cat.subs.find(s => s.id === exercise.sub) || cat.subs[0]).fields;
+  if (cat.subs) return (cat.subs.find(s => s.id === style) || cat.subs[0]).fields;
   return cat.fields;
 }
+
+/** How an entry was done: its own style, else the exercise's old default. */
+export const entryStyle = (entry, exercise) => entry?.style ?? exercise?.sub ?? null;
 
 // Defaults for syncing to GitHub. The token is entered in the app's Settings
 // and never stored in code.

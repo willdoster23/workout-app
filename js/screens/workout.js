@@ -1,7 +1,7 @@
 // Live workout: timer, exercises logged so far (one expanded at a time),
 // set entry with last time's numbers shown as hints, add exercise, end/save.
-import { h, fmt, workoutTitle, formatSet, setIsEmpty, catLabel, confirmSheet } from "../ui.js";
-import { FIELDS, fieldsFor } from "../config.js";
+import { h, fmt, workoutTitle, formatSet, setIsEmpty, catLabel, choices, confirmSheet } from "../ui.js";
+import { FIELDS, CATEGORIES, fieldsFor, entryStyle } from "../config.js";
 import * as store from "../store.js";
 import { go } from "../nav.js";
 
@@ -28,14 +28,18 @@ export function render(params = {}) {
     const ex = store.getExercise(e.exerciseId);
     const n = e.sets.filter(s => !setIsEmpty(s)).length;
     return h("button", { class: "row", onClick: () => { openId = e.exerciseId; drawList(); } },
-      h("div", {}, ex.name, h("div", { class: "sub" }, catLabel(ex))),
+      h("div", {}, ex.name, h("div", { class: "sub" }, catLabel(ex, entryStyle(e, ex)))),
       h("div", { class: "r" }, n ? `${n} set${n > 1 ? "s" : ""}` : "—"));
   }
 
   function card(e) {
     const ex = store.getExercise(e.exerciseId);
-    const fields = fieldsFor(ex);
-    const prev = store.lastEntry(ex.id, w.start);
+    const recent = store.recentEntries(ex.id, w.start, 3);
+    const prev = recent[0];
+    const styles = CATEGORIES.find(c => c.id === ex.category)?.subs;
+    // Lifts: default to how it was done last time, then pick with the buttons.
+    if (styles && !e.style) { e.style = entryStyle(prev?.entry, ex) || styles[0].id; save(); }
+    const fields = fieldsFor(ex, e.style);
     const best = fields.includes("weight") ? store.bestSet(ex.id) : null;
     const cols = `18px repeat(${fields.length},minmax(0,1fr)) 26px`;
     const rows = h("div", { class: "sets" });
@@ -76,11 +80,18 @@ export function render(params = {}) {
 
     return h("div", { class: "ex" },
       h("div", { class: "head" },
-        h("div", {}, h("div", { class: "name" }, ex.name), h("span", { class: "chip" }, catLabel(ex))),
+        h("div", {}, h("div", { class: "name" }, ex.name), h("span", { class: "chip" }, catLabel(ex, e.style))),
         h("button", { class: "link", onClick: remove }, "Remove")),
+      styles ? h("div", { class: "styles" }, choices(styles, e.style, sid => { e.style = sid; save(); drawList(); }, 4)) : null,
       h("div", { class: "last" },
-        h("div", { class: "l" }, prev ? `Last time · ${fmt.dayShort(prev.workout.start)}` : "First time logging this"),
-        prev ? h("div", { class: "ls" }, prev.entry.sets.map(s => h("span", {}, formatSet(s, fields)))) : null,
+        recent.length ? h("div", { class: "hist" }, recent.map(({ workout, entry }, i) => {
+          const st = entryStyle(entry, ex);
+          const how = styles?.find(s => s.id === st)?.label;
+          return h("div", {},
+            h("div", { class: "l" }, [i ? `${i + 1} times ago` : "Last time", fmt.dayShort(workout.start), how].filter(Boolean).join(" · ")
+              + (recent.length > 1 ? `  ${i + 1}/${recent.length}` : "")),
+            h("div", { class: "ls" }, entry.sets.map(s => h("span", {}, formatSet(s, fieldsFor(ex, st))))));
+        })) : h("div", { class: "l" }, "First time logging this"),
         best ? h("div", { class: "best" }, `Best ${formatSet(best, fields)} · ${fmt.dayShort(best.date)}`) : null),
       rows,
       h("button", { class: "add", onClick: addSet }, "+ Add set"));

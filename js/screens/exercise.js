@@ -1,4 +1,4 @@
-// Create or edit an exercise: name, category, and subcategory for lifts.
+// Create or edit an exercise: name and category. Lift style is picked per workout.
 // params: { id? (edit), name? (prefill), from: "picker" | "settings" }
 import { h, choices, confirmSheet } from "../ui.js";
 import { CATEGORIES } from "../config.js";
@@ -16,11 +16,9 @@ export function render({ id, name = "", from = "settings" } = {}) {
   const err = h("p", { class: "err" });
 
   function draw() {
-    const cat = CATEGORIES.find(c => c.id === st.category);
     dynamic.replaceChildren(...[
       h("div", { class: "sect" }, "Category"),
-      choices(CATEGORIES, st.category, cid => { st.category = cid; st.sub = null; draw(); }, 2),
-      cat?.subs ? [h("div", { class: "sect" }, "Lift type"), choices(cat.subs, st.sub, sid => { st.sub = sid; draw(); }, 2)] : null].flat().filter(Boolean));
+      choices(CATEGORIES, st.category, cid => { st.category = cid; draw(); }, 2)]);
   }
   draw();
 
@@ -31,10 +29,9 @@ export function render({ id, name = "", from = "settings" } = {}) {
     err.textContent =
       !nm ? "Give it a name." :
       dupe && dupe.id !== id ? "You already have an exercise with that name." :
-      !cat ? "Pick a category." :
-      cat.subs && !st.sub ? "Pick a lift type." : "";
+      !cat ? "Pick a category." : "";
     if (err.textContent) return;
-    const saved = store.saveExercise({ ...(id ? { id } : {}), name: nm, category: st.category, sub: cat.subs ? st.sub : null });
+    const saved = store.saveExercise({ ...(id ? { id } : {}), name: nm, category: st.category, sub: cat.subs && st.category === existing?.category ? st.sub : null });
     if (from === "picker") { store.addToActive(saved.id); go("workout", { open: saved.id }); }
     else go("settings");
   }
