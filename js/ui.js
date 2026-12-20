@@ -67,8 +67,14 @@ export function choices(options, selected, onPick, cols = 2) {
 export function workoutRow(w, onClick) {
   return h("button", { class: "row", onClick },
     h("div", {}, workoutTitle(w), h("div", { class: "sub" }, `${w.location} · ${fmt.dayShort(w.start)}`)),
-    h("div", { class: "r" }, fmt.duration(new Date(w.end) - new Date(w.start))));
+    h("div", { class: "r" }, w.added ? "added" : fmt.duration(new Date(w.end) - new Date(w.start)) + (w.edited ? " · edited" : "")));
 }
+
+/** Past workouts can't be edited or added while a live workout is open (both use the active slot). */
+export const busySheet = () => confirmSheet({
+  title: "A workout is in progress", text: "Finish or discard it first, then change past workouts.",
+  actions: [{ label: "OK", value: null }],
+});
 
 /** Bottom sheet with buttons. Resolves with the tapped action's value (null if dismissed).
  *  actions: [{ label, kind: "primary" | "ghost" | "danger", value }] */

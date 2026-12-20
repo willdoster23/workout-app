@@ -39,7 +39,8 @@ Find the row, then grep for the named function or class and read only that part 
 | End / save / discard | `workout.js`: `end`; what gets saved is `finishActive` (`store.js`) | `.sheet` |
 | Exercise search & filter | `picker.js` | `.search`, `.filters` |
 | New/edit exercise form | `exercise.js`; categories in `CATEGORIES` (`config.js`) | `.field` |
-| Past workouts list / one workout | `history.js` / `detail.js` | `.dex`, `.dname` |
+| Past workouts calendar / one workout | `history.js` (calendar, tap a day to view/add) / `detail.js` (Edit button) | `.cal`, `.day`, `.dex`, `.dname` |
+| Edit / retro-add a past workout | reuses the active slot with `mode: "edit"\|"add"`: `editWorkout`, `startWorkout({date})`, `finishActive` (`store.js`); no timer in `workout.js` | none |
 | GitHub sync | `sync.js`: `syncNow`, `startAutoSync` | none |
 | Settings screen, backup | `settings.js`: `exportFile`, `picker`; `exportData`/`importData` in `store.js` | none |
 | Popups / confirm dialogs | `confirmSheet` in `ui.js` | `.backdrop`, `.sheet` |
@@ -55,6 +56,7 @@ Find the row, then grep for the named function or class and read only that part 
                 sub /* legacy default style, no longer set */, created, archived? }],
   workouts:  [{ id, type: "push|pull|legs|sprint|conditioning", focus: "heavy|explosive|eccentric" | null,
                 location, start, end /* ISO strings */,
+                edited? /* ISO, set when a saved workout is edited */, added? /* ISO, logged retroactively; end === start, no duration shown */,
                 entries: [{ exerciseId, style?: "heavy|explosive|eccentric|pause" /* lifts */, sets: [{ weight?, reps?, ecc?, pause?, rest? }] }] }] }
 ```
 - Set fields depend on the exercise and, for lifts, the entry's style: `fieldsFor(exercise, entryStyle(entry, exercise))` in config.js. The style buttons and "last 3 times" strip are in `card` in workout.js. Units: lb, reps, seconds.

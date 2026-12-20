@@ -37,7 +37,7 @@ export function render() {
     h("h1", { class: "title" }, "This week"),
     week,
     active
-      ? h("button", { class: "btn primary", onClick: () => go("workout") }, "Resume workout")
+      ? h("button", { class: "btn primary", onClick: () => go("workout") }, active.mode ? "Resume editing" : "Resume workout")
       : h("button", { class: "btn primary", onClick: () => go("start") }, "Start workout"),
     h("button", { class: "btn ghost", onClick: () => go("history") }, "Past workouts"),
     h("div", { class: "sect" }, "Recent"),

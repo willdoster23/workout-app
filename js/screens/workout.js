@@ -13,9 +13,10 @@ export function render(params = {}) {
   if (params.open) openId = params.open;
   if (!w.entries.some(e => e.exerciseId === openId)) openId = w.entries.at(-1)?.exerciseId ?? null;
 
+  const mode = w.mode; // "edit" | "add" when changing a past day; no timer then
   const save = () => store.saveActive(w);
   const elapsed = () => fmt.clock(Date.now() - new Date(w.start));
-  const timer = h("div", { class: "timer" }, elapsed());
+  const timer = h("div", { class: "timer" }, mode ? fmt.dayShort(w.start) : elapsed());
   const list = h("div", { class: "entries" });
 
   function drawList() {
@@ -98,31 +99,34 @@ export function render(params = {}) {
   }
 
   async function end() {
+    const ed = mode === "edit";
     const choice = await confirmSheet({
-      title: "End workout?",
-      text: `${elapsed()} · ${w.entries.length} exercise${w.entries.length === 1 ? "" : "s"}`,
+      title: ed ? "Save changes?" : mode ? "Save workout?" : "End workout?",
+      text: `${mode ? fmt.dayShort(w.start) : elapsed()} · ${w.entries.length} exercise${w.entries.length === 1 ? "" : "s"}`,
       actions: [
-        { label: "Save workout", kind: "primary", value: "save" },
-        { label: "Keep going", value: null },
-        { label: "Discard workout", kind: "danger", value: "discard" },
+        { label: ed ? "Save changes" : "Save workout", kind: "primary", value: "save" },
+        { label: mode ? "Keep editing" : "Keep going", value: null },
+        { label: ed ? "Discard changes" : "Discard workout", kind: "danger", value: "discard" },
       ],
     });
-    if (choice === "save") { store.finishActive(); go("home"); }
+    const after = () => (mode ? go("detail", { id: w.id, from: "history" }) : go("home"));
+    if (choice === "save") { store.finishActive(); after(); }
     if (choice === "discard" && await confirmSheet({
-      title: "Discard this workout?", text: "Nothing from this session will be saved.",
+      title: ed ? "Discard changes?" : "Discard this workout?",
+      text: ed ? "The saved workout stays as it was." : "Nothing from this session will be saved.",
       actions: [{ label: "Discard", kind: "danger", value: true }, { label: "Cancel", value: false }],
-    })) { store.discardActive(); go("home"); }
+    })) { store.discardActive(); ed ? after() : go(mode ? "history" : "home"); }
   }
 
   drawList();
-  const tick = setInterval(() => { timer.textContent = elapsed(); }, 1000);
+  const tick = mode ? null : setInterval(() => { timer.textContent = elapsed(); }, 1000);
 
   const el = h("div", { class: "screen" },
     h("div", { class: "bar" },
       h("div", { class: "eyebrow" }, `${workoutTitle(w)} · ${w.location}`),
-      h("button", { class: "end", onClick: end }, "End")),
+      h("button", { class: "end", onClick: end }, mode ? "Done" : "End")),
     timer,
-    h("div", { class: "eyebrow" }, `Started ${fmt.time(w.start)}`),
+    h("div", { class: "eyebrow" }, mode === "edit" ? "Editing saved workout" : mode ? "Adding a past workout" : `Started ${fmt.time(w.start)}`),
     list,
     h("div", { class: "fab" }, h("button", { class: "btn primary", onClick: () => go("picker") }, "+ Exercise")));
 

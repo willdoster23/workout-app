@@ -122,3 +122,8 @@ input { font: inherit; color: inherit; }
 .sheet .btn.danger { margin-top: 8px; }
 @keyframes up { from { transform: translateY(30px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
+
+/* history calendar */
+.week.cal { margin: 0 0 6px; row-gap: 4px; }
+.cal .cw { text-align: center; font-size: 10px; color: var(--muted); text-transform: uppercase; padding-bottom: 2px; }
+.day.off { opacity: .3; }

@@ -45,8 +45,10 @@ export const getActive = () => read(ACTIVE_KEY);
 export const saveActive = w => localStorage.setItem(ACTIVE_KEY, JSON.stringify(w));
 export const discardActive = () => localStorage.removeItem(ACTIVE_KEY);
 
-export function startWorkout({ type, focus, location }) {
+/** `date` (ms of a past day) makes it a retroactive "added" workout instead of a live one. */
+export function startWorkout({ type, focus, location, date }) {
   const w = { id: uid(), type, focus: focus || null, location, start: now(), end: null, entries: [] };
+  if (date) { const d = new Date(date); d.setHours(12, 0, 0, 0); w.start = d.toISOString(); w.mode = "add"; }
   saveActive(w);
   return w;
 }
@@ -57,11 +59,21 @@ export function addToActive(exerciseId) {
     saveActive(w);
   }
 }
-/** Stamps the end time, drops empty sets/exercises, and saves to history. */
+/** Opens a saved workout in the active slot for editing; finishActive replaces the original. */
+export function editWorkout(id) {
+  const w = structuredClone(getWorkout(id));
+  w.mode = "edit";
+  saveActive(w);
+}
+/** Stamps the end time, drops empty sets/exercises, and saves to history.
+ *  Edited workouts keep their times and get `edited`; retro-added ones get `added` (no duration). */
 export function finishActive() {
   const w = getActive();
   if (!w) return null;
-  w.end = now();
+  const mode = w.mode; delete w.mode;
+  if (mode === "edit") { w.edited = now(); data.workouts = data.workouts.filter(x => x.id !== w.id); }
+  else if (mode === "add") { w.added = now(); w.end = w.start; }
+  else w.end = now();
   w.entries = w.entries
     .map(e => ({ ...e, sets: e.sets.filter(s => !setIsEmpty(s)) }))
     .filter(e => e.sets.length);
