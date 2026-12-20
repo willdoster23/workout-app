@@ -123,7 +123,9 @@ export function render(params = {}) {
 
   const el = h("div", { class: "screen" },
     h("div", { class: "bar" },
-      h("div", { class: "eyebrow" }, `${workoutTitle(w)} · ${w.location}`),
+      mode
+        ? h("button", { class: "link", onClick: () => go("start", { change: true }) }, `${workoutTitle(w)} · ${w.location} ›`)
+        : h("div", { class: "eyebrow" }, `${workoutTitle(w)} · ${w.location}`),
       h("button", { class: "end", onClick: end }, mode ? "Done" : "End")),
     timer,
     h("div", { class: "eyebrow" }, mode === "edit" ? "Editing saved workout" : mode ? "Adding a past workout" : `Started ${fmt.time(w.start)}`),

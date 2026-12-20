@@ -40,7 +40,7 @@ Find the row, then grep for the named function or class and read only that part 
 | Exercise search & filter | `picker.js` | `.search`, `.filters` |
 | New/edit exercise form | `exercise.js`; categories in `CATEGORIES` (`config.js`) | `.field` |
 | Past workouts calendar / one workout | `history.js` (calendar, tap a day to view/add) / `detail.js` (Edit button) | `.cal`, `.day`, `.dex`, `.dname` |
-| Edit / retro-add a past workout | reuses the active slot with `mode: "edit"\|"add"`: `editWorkout`, `startWorkout({date})`, `finishActive` (`store.js`); no timer in `workout.js` | none |
+| Edit / retro-add a past workout | reuses the active slot with `mode: "edit"\|"add"`: `editWorkout`, `startWorkout({date})`, `finishActive` (`store.js`); no timer in `workout.js`; its header opens `start.js` with `{change: true}` to change type/focus/location/day | none |
 | GitHub sync | `sync.js`: `syncNow`, `startAutoSync` | none |
 | Settings screen, backup | `settings.js`: `exportFile`, `picker`; `exportData`/`importData` in `store.js` | none |
 | Popups / confirm dialogs | `confirmSheet` in `ui.js` | `.backdrop`, `.sheet` |
