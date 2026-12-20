@@ -53,7 +53,7 @@ Find the row, then grep for the named function or class and read only that part 
 { schema: 1, exported_at /* export/sync only */,
   exercises: [{ id, name, category: "lift|plyo|mobility|footwork|conditioning",
                 sub: "heavy|explosive|eccentric|pause" | null, created, archived? }],
-  workouts:  [{ id, type: "push|pull|legs|sprint", focus: "heavy|explosive|eccentric" | null,
+  workouts:  [{ id, type: "push|pull|legs|sprint|conditioning", focus: "heavy|explosive|eccentric" | null,
                 location, start, end /* ISO strings */,
                 entries: [{ exerciseId, sets: [{ weight?, reps?, ecc?, pause?, rest? }] }] }] }
 ```

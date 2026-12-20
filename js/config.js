@@ -2,13 +2,14 @@
 // phone picks it up on its next launch or the one after.
 // Workouts store these strings/ids, so renaming one doesn't rewrite old history.
 
-export const LOCATIONS = ["Crunch Atlanta", "VWR", "Z Center"];
+export const LOCATIONS = ["Crunch Atlanta", "VWR", "Z Center", "Field", "Outside"];
 
 export const WORKOUT_TYPES = [
   { id: "push",   label: "Push",              short: "Push",   hasFocus: true },
   { id: "pull",   label: "Pull",              short: "Pull",   hasFocus: true },
   { id: "legs",   label: "Legs",              short: "Legs",   hasFocus: true },
   { id: "sprint", label: "Sprint / Footwork", short: "Sprint", hasFocus: false },
+  { id: "conditioning", label: "Conditioning", short: "Cond.",  hasFocus: false },
 ];
 
 // Overall label for a Push / Pull / Legs day.

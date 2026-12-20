@@ -17,10 +17,10 @@ export function render({ id, name = "", from = "settings" } = {}) {
 
   function draw() {
     const cat = CATEGORIES.find(c => c.id === st.category);
-    dynamic.replaceChildren(
+    dynamic.replaceChildren(...[
       h("div", { class: "sect" }, "Category"),
       choices(CATEGORIES, st.category, cid => { st.category = cid; st.sub = null; draw(); }, 2),
-      cat?.subs ? [h("div", { class: "sect" }, "Lift type"), choices(cat.subs, st.sub, sid => { st.sub = sid; draw(); }, 2)] : null);
+      cat?.subs ? [h("div", { class: "sect" }, "Lift type"), choices(cat.subs, st.sub, sid => { st.sub = sid; draw(); }, 2)] : null].flat().filter(Boolean));
   }
   draw();
 

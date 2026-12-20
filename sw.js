@@ -1,7 +1,7 @@
 // Offline support. Serves cached files instantly, refreshes the cache in the
 // background, so an update you push shows up on the *second* launch after it.
 // When you add or remove a file, update FILES and bump CACHE.
-const CACHE = "tl-v1";
+const CACHE = "tl-v2";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/nav.js", "js/config.js", "js/store.js", "js/sync.js", "js/ui.js",

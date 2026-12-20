@@ -12,7 +12,7 @@ export function render() {
   function draw() {
     const t = WORKOUT_TYPES.find(x => x.id === st.type);
     const ready = t && st.location && (!t.hasFocus || st.focus);
-    el.replaceChildren(
+    el.replaceChildren(...[
       h("div", { class: "bar" }, h("button", { class: "link", onClick: () => go("home") }, "‹ Cancel")),
       h("h1", { class: "title" }, "New workout"),
       h("div", { class: "sect" }, "Type"),
@@ -27,7 +27,7 @@ export function render() {
       h("div", { class: "fab" }, h("button", {
         class: "btn primary", disabled: !ready,
         onClick: () => { store.startWorkout(st); go("workout"); },
-      }, "Begin")));
+      }, "Begin"))].flat().filter(Boolean));
   }
   draw();
   return el;
