@@ -4,10 +4,14 @@ import { h, fmt, typeOf, focusLabel, workoutTitle, confirmSheet, busySheet } fro
 import * as store from "../store.js";
 import { go } from "../nav.js";
 
+const CAL_START = new Date(2026, 11, 19); // Dec 19, 2026: the calendar never starts later than this
+
 export function render() {
   const all = store.allWorkouts();
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const first = all.length ? new Date(all.at(-1).start) : new Date(today); first.setHours(0, 0, 0, 0);
+  // Starts at the first logged workout, or CAL_START if that is earlier.
+  let first = all.length ? new Date(all.at(-1).start) : new Date(today); first.setHours(0, 0, 0, 0);
+  if (CAL_START < first) first = CAL_START;
   const byDay = new Map();
   for (const w of [...all].reverse()) {
     const k = new Date(w.start).toDateString();
