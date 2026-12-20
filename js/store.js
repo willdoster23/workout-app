@@ -112,3 +112,15 @@ export function importData(obj) {
   data = { schema: 1, exercises: obj.exercises, workouts: obj.workouts };
   commit();
 }
+
+// Adds exercises and workouts from obj that this phone doesn't have (by id).
+// Anything already on the phone is kept as is.
+export function mergeData(obj) {
+  if (!obj || !Array.isArray(obj.exercises) || !Array.isArray(obj.workouts))
+    throw new Error("The GitHub copy isn't a Training Log backup.");
+  const exIds = new Set(data.exercises.map(e => e.id));
+  const wIds = new Set(data.workouts.map(w => w.id));
+  data.exercises.push(...obj.exercises.filter(e => !exIds.has(e.id)));
+  data.workouts.push(...obj.workouts.filter(w => !wIds.has(w.id)));
+  commit();
+}

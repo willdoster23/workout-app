@@ -1,7 +1,7 @@
 // Settings: GitHub sync, backup export/import, manage exercises.
 import { h, catLabel, confirmSheet } from "../ui.js";
 import * as store from "../store.js";
-import { getSettings, saveSettings, syncNow, statusText, onStatus } from "../sync.js";
+import { getSettings, saveSettings, syncNow, statusText, onStatus, mergeFromGitHub, overwriteGitHub } from "../sync.js";
 import { go } from "../nav.js";
 
 export function render() {
@@ -10,7 +10,28 @@ export function render() {
   const repo = h("input", { class: "field", value: s.repo, autocapitalize: "off", autocomplete: "off" });
   const token = h("input", { class: "field", type: "password", value: s.token, placeholder: "github_pat_…", autocomplete: "off" });
   const status = h("p", { class: "meta" }, statusText());
-  const unsub = onStatus(() => { status.textContent = statusText(); });
+
+  // Shown when sync paused because GitHub has workouts this phone doesn't.
+  const conflictBox = h("div", {});
+  let shownConflict;
+  function drawConflict() {
+    const n = getSettings().conflict || null;
+    if (n === shownConflict) return;
+    shownConflict = n;
+    conflictBox.replaceChildren(...(n ? [
+      h("p", { class: "meta" }, `The GitHub backup has ${n} workout${n === 1 ? "" : "s"} that ${n === 1 ? "isn't" : "aren't"} on this phone, so sync is paused to avoid erasing ${n === 1 ? "it" : "them"}.`),
+      h("button", { class: "btn primary", onClick: () => mergeFromGitHub() }, "Merge backup into this phone"),
+      h("button", { class: "btn ghost", onClick: async () => {
+        if (await confirmSheet({
+          title: "Overwrite the backup?",
+          text: "The GitHub copy will be replaced with this phone's data. The old version stays in the repo's history.",
+          actions: [{ label: "Overwrite", kind: "danger", value: true }, { label: "Cancel", value: false }],
+        })) overwriteGitHub();
+      } }, "Overwrite backup with this phone"),
+    ] : []));
+  }
+  drawConflict();
+  const unsub = onStatus(() => { status.textContent = statusText(); drawConflict(); });
 
   function saveSync() {
     saveSettings({ owner: owner.value.trim(), repo: repo.value.trim(), token: token.value.trim(), lastHash: null, lastError: null });
@@ -49,7 +70,7 @@ export function render() {
     h("label", { class: "label" }, "Username"), owner,
     h("label", { class: "label" }, "Private data repo"), repo,
     h("label", { class: "label" }, "Access token"), token,
-    status,
+    status, conflictBox,
     h("button", { class: "btn primary", onClick: saveSync }, "Save and sync now"),
 
     h("div", { class: "sect" }, "Backup"),
