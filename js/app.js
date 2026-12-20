@@ -19,5 +19,10 @@ startAutoSync();
 
 navigator.storage?.persist?.();
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update(); });
+  }).catch(() => {});
+  // A new version took over: reload once so it shows now (the active workout is saved, so nothing is lost).
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) location.reload(); });
 }

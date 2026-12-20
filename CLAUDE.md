@@ -45,7 +45,7 @@ Find the row, then grep for the named function or class and read only that part 
 | Popups / confirm dialogs | `confirmSheet` in `ui.js` | `.backdrop`, `.sheet` |
 | Colors, fonts | none | `:root` variables |
 | App name, icon | `index.html`, `manifest.webmanifest`, `icons/` | none |
-| Offline / update behavior | `sw.js` | none |
+| Offline / update behavior | `sw.js` (network first, 3 s cache fallback); auto-reload in `app.js`; "Update app" in `settings.js` | none |
 | Adding a new screen | new file in `js/screens/`, register it in `app.js`, add it to `sw.js` FILES | none |
 
 ## Data model (localStorage `tl.data`, and the synced `workouts.json`)

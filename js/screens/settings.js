@@ -62,6 +62,15 @@ export function render() {
 
   const exercises = store.allExercises();
 
+  // Throw away the offline copy and reload, so the newest pushed version loads now.
+  async function updateApp() {
+    try {
+      await (await navigator.serviceWorker?.getRegistration())?.update();
+      await Promise.all((await caches.keys()).map(k => caches.delete(k)));
+    } catch {}
+    location.reload();
+  }
+
   const el = h("div", { class: "screen" },
     h("div", { class: "bar" }, h("button", { class: "link", onClick: () => go("home") }, "‹ Home")),
     h("h1", { class: "title" }, "Settings"),
@@ -77,6 +86,9 @@ export function render() {
     h("button", { class: "btn ghost", onClick: exportFile }, "Export backup file"),
     h("button", { class: "btn ghost", onClick: () => picker.click() }, "Import backup file"),
     picker,
+
+    h("div", { class: "sect" }, "App"),
+    h("button", { class: "btn ghost", onClick: updateApp }, "Update app"),
 
     h("div", { class: "bar sect" }, h("span", {}, "Exercises"),
       h("button", { class: "link", onClick: () => go("exercise", { from: "settings" }) }, "New")),
