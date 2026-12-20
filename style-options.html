@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout app: style options</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#d9d9d6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#222;padding:32px 20px 80px}
+  header.page{max-width:1100px;margin:0 auto 28px}
+  header.page h1{font-size:22px;font-weight:600}
+  header.page p{color:#555;margin-top:6px;font-size:14px}
+  section.theme{max-width:1100px;margin:0 auto 56px}
+  section.theme h2{font-size:18px;font-weight:600}
+  section.theme > p{color:#555;font-size:14px;margin:4px 0 16px;max-width:640px}
+  .phones{display:flex;gap:28px;flex-wrap:wrap}
+  .phone{width:300px;height:620px;border-radius:38px;background:#111;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .scr{width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);padding:38px 18px 18px;display:flex;flex-direction:column;position:relative}
+
+  /* shared components (styled by theme variables) */
+  .eyebrow{font-size:11px;color:var(--muted);letter-spacing:var(--track,.02em);text-transform:var(--case,none)}
+  .title{font-family:var(--display);font-size:var(--tsize,28px);font-weight:var(--tweight,600);letter-spacing:var(--ttrack,-.01em);margin-top:2px;line-height:1.05}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:20px 0 18px;padding:var(--weekpad,0);background:var(--weekbg,transparent);border-radius:var(--r)}
+  .day{text-align:center;padding:8px 0 7px;border-radius:calc(var(--r) * .8)}
+  .day .dw{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .day .dn{font-family:var(--num);font-size:15px;margin-top:3px}
+  .day .tag{font-size:8.5px;margin-top:4px;height:11px;color:var(--accent-text,var(--accent));font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .day.today{background:var(--todaybg,var(--fg));color:var(--todayfg,var(--bg))}
+  .day.today .dw{color:inherit;opacity:.7}
+  .btn{display:block;width:100%;text-align:center;font-family:var(--btnfont,var(--font));font-size:15px;font-weight:600;padding:15px;border-radius:var(--r);border:0;letter-spacing:var(--btrack,0);text-transform:var(--bcase,none)}
+  .btn.primary{background:var(--accent);color:var(--on-accent)}
+  .btn.ghost{background:transparent;color:var(--fg);border:var(--bw,1px) solid var(--line);margin-top:8px}
+  .sect{font-size:11px;color:var(--muted);margin:22px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:var(--bw,1px) solid var(--line);font-size:14px}
+  .row .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .row .r{font-family:var(--num);font-size:12px;color:var(--muted)}
+
+  .bar{display:flex;justify-content:space-between;align-items:center}
+  .bar .end{font-size:13px;font-weight:600;color:var(--accent-text,var(--accent));border:var(--bw,1px) solid currentColor;padding:6px 12px;border-radius:var(--r)}
+  .timer{font-family:var(--num);font-size:30px;font-weight:var(--numweight,500);margin:10px 0 2px;letter-spacing:-.01em}
+  .ex{background:var(--card);border-radius:var(--r);padding:14px;margin-top:16px;border:var(--cardborder,0)}
+  .ex .name{font-family:var(--display);font-size:18px;font-weight:var(--tweight,600)}
+  .chip{display:inline-block;font-size:10px;padding:3px 7px;border-radius:calc(var(--r) * .6);background:var(--chipbg);color:var(--chipfg,var(--fg));margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+  .last{margin-top:12px;padding:9px 10px;border-radius:calc(var(--r) * .7);background:var(--lastbg);font-size:12px}
+  .last b{font-family:var(--num);font-weight:500}
+  .last .l{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+  .sets{margin-top:10px}
+  .set{display:grid;grid-template-columns:22px 1fr 1fr 30px;gap:8px;align-items:center;margin-top:7px}
+  .set .n{font-family:var(--num);font-size:12px;color:var(--muted)}
+  .in{font-family:var(--num);font-size:17px;padding:8px 10px;border-radius:calc(var(--r) * .7);background:var(--inbg);border:var(--inborder,0);display:flex;justify-content:space-between;align-items:baseline}
+  .in small{font-size:10px;color:var(--muted);font-family:var(--font)}
+  .ok{width:30px;height:30px;border-radius:calc(var(--r) * .7);display:grid;place-items:center;font-size:14px;border:var(--bw,1px) solid var(--line);color:var(--muted)}
+  .ok.done{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .add{font-size:12.5px;color:var(--accent-text,var(--accent));margin-top:10px;font-weight:600}
+  .done-list{margin-top:14px}
+  .fab{position:absolute;left:18px;right:18px;bottom:18px}
+
+  /* 1 — Paper */
+  .t1{--bg:#f3f0e8;--fg:#1e1c18;--muted:#8b8577;--line:#d8d2c3;--accent:#1e1c18;--on-accent:#f3f0e8;--card:#ebe7dc;--chipbg:#ddd7c8;--lastbg:#f3f0e8;--inbg:#f3f0e8;--r:3px;
+      --font:-apple-system,"Segoe UI",sans-serif;--display:Georgia,"Times New Roman",serif;--num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--tsize:32px;--tweight:400;--accent-text:#9a3b1f}
+  /* 2 — Graphite */
+  .t2{--bg:#111112;--fg:#ededed;--muted:#7b7b80;--line:#2a2a2d;--accent:#ff5b22;--on-accent:#111;--card:#1b1b1d;--chipbg:#2a2a2d;--lastbg:#232326;--inbg:#111112;--r:12px;--todaybg:#ededed;--todayfg:#111;
+      --font:-apple-system,"Segoe UI",sans-serif;--display:-apple-system,"Segoe UI",sans-serif;--num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--tweight:700;--weekbg:#1b1b1d;--weekpad:6px}
+  /* 3 — Swiss */
+  .t3{--bg:#fff;--fg:#000;--muted:#6b6b6b;--line:#000;--accent:#e10600;--on-accent:#fff;--card:#fff;--chipbg:#000;--chipfg:#fff;--lastbg:#f1f1f1;--inbg:#fff;--inborder:2px solid #000;--r:0px;--bw:2px;--cardborder:2px solid #000;
+      --font:"Helvetica Neue",Helvetica,Arial,sans-serif;--display:"Helvetica Neue",Helvetica,Arial,sans-serif;--num:"Helvetica Neue",Helvetica,Arial,sans-serif;--numweight:700;--tsize:44px;--tweight:800;--ttrack:-.04em;--bcase:uppercase;--btrack:.06em;--todaybg:#e10600;--todayfg:#fff}
+  /* 4 — Field log */
+  .t4{--bg:#e6e4d6;--fg:#2a2d21;--muted:#73765f;--line:#cbc8b3;--accent:#46562a;--on-accent:#eeecdf;--card:#efede2;--chipbg:#dad7c4;--lastbg:#e6e4d6;--inbg:#e6e4d6;--r:5px;--case:uppercase;--track:.12em;
+      --font:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--display:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--tsize:24px;--tweight:700;--ttrack:.02em;--bcase:uppercase;--btrack:.1em;--todaybg:#46562a;--todayfg:#eeecdf}
+  .t4 .title{text-transform:uppercase}
+  /* 5 — Soft native */
+  .t5{--bg:#f2f2f5;--fg:#141416;--muted:#8e8e93;--line:#e3e3e8;--accent:#1d5fd6;--on-accent:#fff;--card:#fff;--chipbg:#eef2fb;--chipfg:#1d5fd6;--lastbg:#f4f6fa;--inbg:#f2f2f5;--r:16px;--todaybg:#1d5fd6;--todayfg:#fff;
+      --font:-apple-system,"Segoe UI",Roboto,sans-serif;--display:-apple-system,"Segoe UI",Roboto,sans-serif;--num:-apple-system,"Segoe UI",Roboto,sans-serif;--numweight:600;--tweight:700;--weekbg:#fff;--weekpad:6px}
+  .t5 .row{border:0;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Workout tracker: 5 style directions</h1>
+  <p>Each one shows the home screen and the screen you see while logging. Layout and content are the same, only the style changes. Pick one (or mix, e.g. "3's type with 2's colors").</p>
+</header>
+
+<section class="theme t1"><h2>1 · Paper</h2><p>Warm off-white, a serif headline, monospace numbers, hairline rules. Feels like a training notebook.</p><div class="phones"></div></section>
+<section class="theme t2"><h2>2 · Graphite</h2><p>Dark, one orange accent, monospace numbers. Easy on the eyes in a dim gym, and saves battery on OLED.</p><div class="phones"></div></section>
+<section class="theme t3"><h2>3 · Swiss</h2><p>Black and white, huge bold type, thick rules, red accent. Very high contrast, so it reads at a glance between sets.</p><div class="phones"></div></section>
+<section class="theme t4"><h2>4 · Field log</h2><p>Muted olive and khaki, all monospace, uppercase labels. Utilitarian, like a logbook or equipment tag.</p><div class="phones"></div></section>
+<section class="theme t5"><h2>5 · Soft native</h2><p>Light gray with white rounded cards and a blue accent. Closest to a built-in iPhone app.</p><div class="phones"></div></section>
+
+<script>
+const home = `
+<div class="scr">
+  <div class="eyebrow">Sunday, Dec 20</div>
+  <div class="title">This week</div>
+  <div class="week">
+    ${[["M",14,"Push"],["T",15,""],["W",16,"Legs"],["T",17,""],["F",18,"Pull"],["S",19,"Sprint"],["S",20,""]]
+      .map((d,i)=>`<div class="day ${i==6?'today':''}"><div class="dw">${d[0]}</div><div class="dn">${d[1]}</div><div class="tag">${d[2]}</div></div>`).join("")}
+  </div>
+  <button class="btn primary">Start workout</button>
+  <button class="btn ghost">Past workouts</button>
+  <div class="sect">Recent</div>
+  <div class="row"><div>Sprint / Footwork<div class="sub">Z Center · Sat 19</div></div><div class="r">48m</div></div>
+  <div class="row"><div>Pull<div class="sub">VWR · Fri 18</div></div><div class="r">1h 12m</div></div>
+  <div class="row"><div>Legs<div class="sub">Crunch Atlanta · Wed 16</div></div><div class="r">1h 05m</div></div>
+</div>`;
+
+const workout = `
+<div class="scr">
+  <div class="bar"><div class="eyebrow">Push · Crunch Atlanta</div><div class="end">End</div></div>
+  <div class="timer">42:13</div>
+  <div class="eyebrow">Started 6:04 PM</div>
+  <div class="ex">
+    <div class="name">Bench Press</div>
+    <span class="chip">Lift · Heavy</span>
+    <div class="last"><div class="l">Last time · Mon Dec 14</div><b>185</b>×8 &nbsp; <b>195</b>×6 &nbsp; <b>205</b>×5</div>
+    <div class="sets">
+      <div class="set"><span class="n">1</span><div class="in">185<small>lb</small></div><div class="in">8<small>reps</small></div><div class="ok done">✓</div></div>
+      <div class="set"><span class="n">2</span><div class="in">200<small>lb</small></div><div class="in">6<small>reps</small></div><div class="ok done">✓</div></div>
+      <div class="set"><span class="n">3</span><div class="in">210<small>lb</small></div><div class="in">–<small>reps</small></div><div class="ok">✓</div></div>
+    </div>
+    <div class="add">+ Add set</div>
+  </div>
+  <div class="done-list">
+    <div class="row"><div>Box Jump<div class="sub">Plyometric</div></div><div class="r">4 × 5</div></div>
+    <div class="row"><div>Hip 90/90<div class="sub">Mobility</div></div><div class="r">2 × 8</div></div>
+  </div>
+  <div class="fab"><button class="btn primary">+ Exercise</button></div>
+</div>`;
+
+document.querySelectorAll(".phones").forEach(p=>{
+  p.innerHTML = `<div class="phone">${home}</div><div class="phone">${workout}</div>`;
+});
+</script>
+</body>
+</html>
