@@ -37,7 +37,7 @@ export function render() {
     for (let i = 1; i <= n; i++) {
       const d = new Date(m.getFullYear(), m.getMonth(), i);
       const ws = byDay.get(d.toDateString()) || [], w = ws[0];
-      const off = d > today || d < first;
+      const off = d > today; // any past day in a shown month can be tapped
       cells.push(h("button", {
         class: "day" + (+d === +today ? " today" : "") + (off ? " off" : ""),
         disabled: off, onClick: off ? null : () => pick(d, ws),
