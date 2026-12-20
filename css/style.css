@@ -127,3 +127,4 @@ input { font: inherit; color: inherit; }
 .week.cal { margin: 0 0 6px; row-gap: 4px; }
 .cal .cw { text-align: center; font-size: 10px; color: var(--muted); text-transform: uppercase; padding-bottom: 2px; }
 .day.off { opacity: .3; }
+.btn.details { margin: 14px 0 4px; }
